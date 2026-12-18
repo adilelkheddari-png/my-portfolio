@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adil Elkheddari | Portfolio</title>
+<meta name="description" content="Personal portfolio of Adil Elkheddari, exploring Web Development, Digital Marketing and E-commerce.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #f8f9fb;
+  --white: #ffffff;
+  --dark: #18212f;
+  --muted: #737e8d;
+  --blue: #4569d4;
+  --border: #e8ebf0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+.container {
+  width: 88%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 0;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--blue); }
+
+nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover { color: var(--blue); }
+
+.hero {
+  padding: 105px 0 115px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.tag {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1.12;
+  letter-spacing: -3px;
+  margin: 20px 0;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.hero p {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 25px;
+  background: var(--blue);
+  color: white;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #304fae;
+  transform: translateY(-3px);
+}
+
+.hero-card {
+  width: 270px;
+  min-width: 220px;
+  height: 290px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #e9efff, #d7e1fa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid #dce5fa;
+}
+
+.initials {
+  font-size: 75px;
+  font-weight: 800;
+  color: var(--blue);
+  letter-spacing: -7px;
+}
+
+section { padding: 75px 0; }
+
+.section-label {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-size: 34px;
+  letter-spacing: -1px;
+  margin: 10px 0 35px;
+}
+
+.about {
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-text {
+  max-width: 750px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.skills-grid, .projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #bdcafa;
+}
+
+.card .number {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin: 14px 0 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact {
+  background: #edf1fa;
+  text-align: center;
+}
+
+.contact p {
+  color: var(--muted);
+  margin: 0 auto 25px;
+  max-width: 500px;
+}
+
+.email {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+footer {
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  background: var(--white);
+}
+
+@media(max-width: 750px) {
+  nav {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav ul {
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 65px 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-card {
+    width: 100%;
+    height: 200px;
+  }
+
+  .skills-grid, .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title { font-size: 29px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <nav>
+    <div class="logo">ADIL<span>.</span></div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<main>
+  <div class="container">
+    <section class="hero" id="home">
+      <div>
+        <div class="tag">Welcome to my portfolio</div>
+        <h1>Hi, I'm Adil<br><span>Elkheddari.</span></h1>
+        <p>
+          A motivated student exploring Web Development,
+          Digital Marketing and E-commerce.
+          I enjoy learning new technologies and turning
+          ideas into practical projects.
+        </p>
+        <a href="#projects" class="btn">Explore my work →</a>
+      </div>
+
+      <div class="hero-card">
+        <div class="initials">AE.</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-label">01 — About me</div>
+      <h2 class="section-title">A little about myself.</h2>
+      <p class="about-text">
+        My name is Adil Elkheddari. I am currently developing
+        my knowledge in digital marketing, web development
+        and online business. I believe that continuous learning,
+        creativity and practical experience are essential
+        for personal and professional growth.
+        My goal is to build useful digital experiences
+        and develop real-world skills.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-label">02 — What I explore</div>
+      <h2 class="section-title">My interests & skills.</h2>
+
+      <div class="skills-grid">
+        <div class="card">
+          <div class="number">01 / DEVELOPMENT</div>
+          <h3>Web Development</h3>
+          <p>Learning HTML, CSS and modern web technologies to create clean and responsive websites.</p>
+        </div>
+
+        <div class="card">
+          <div class="number">02 / MARKETING</div>
+          <h3>Digital Marketing</h3>
+          <p>Exploring digital strategies, content creation, audience analysis and online communication.</p>
+        </div>
+
+        <div class="card">
+          <div class="number">03 / BUSINESS</div>
+          <h3>E-commerce</h3>
+          <p>Discovering online business models, branding, customer experience and digital stores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="about">
+    <div class="container">
+      <div class="section-label">03 — Selected work</div>
+      <h2 class="section-title">Projects & learning.</h2>
+
+      <div class="projects-grid">
+        <div class="card">
+          <div class="number">PROJECT 01</div>
+          <h3>Personal Portfolio</h3>
+          <p>A personal website designed to introduce my interests, learning journey and digital skills.</p>
+          <a href="https://github.com/adilelkheddari-png" target="_blank" class="project-link">GitHub Profile ↗</a>
+        </div>
+
+        <div class="card">
+          <div class="number">PROJECT 02</div>
+          <h3>KHDARIÉ</h3>
+          <p>An e-commerce brand concept focused on elegant bags, branding and online shopping experience.</p>
+          <span class="project-link">Brand concept</span>
+        </div>
+
+        <div class="card">
+          <div class="number">PROJECT 03</div>
+          <h3>Market Research</h3>
+          <p>An academic project exploring the hospitality market, competitors and customer needs in Dakhla.</p>
+          <span class="project-link">Academic project</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-label">04 — Get in touch</div>
+      <h2 class="section-title">Let's connect.</h2>
+      <p>
+        Interested in collaboration, new opportunities
+        or simply exchanging ideas? Feel free to contact me.
+      </p>
+      <a href="mailto:adilelkheddari@gmail.com" class="btn">Contact me →</a>
+      <p style="margin-top:20px;margin-bottom:0">
+        <a class="email" href="mailto:adilelkheddari@gmail.com">
+          adilelkheddari@gmail.com
+        </a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Adil Elkheddari. Built with passion and curiosity.
+</footer>
+
+</body>
+</html>
